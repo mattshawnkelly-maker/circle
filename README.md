@@ -1,4 +1,4 @@
-# People Graph
+# Circle
 
 A private address book for families. It tracks who's related to whom, whose
 birthday is coming up, which kids are on which team, and what you know about
@@ -80,7 +80,7 @@ also use **Settings → Load demo data** and remove it again with one click.
 ### Windows
 
 1. Install **Node.js LTS** from <https://nodejs.org> and accept the defaults.
-2. Unzip this folder somewhere, e.g. `Documents\people-graph`.
+2. Unzip this folder somewhere, e.g. `Documents\circle`.
 3. Double-click **`start.bat`**. A browser opens at <http://127.0.0.1:8430>.
    Keep the black window open while you use it; close it to stop.
 
@@ -93,8 +93,8 @@ also use **Settings → Load demo data** and remove it again with one click.
 ### Docker
 
 ```
-docker build -t people-graph .
-docker run -d --name people-graph -p 127.0.0.1:8430:8430 -v people-data:/data people-graph
+docker build -t circle .
+docker run -d --name circle -p 127.0.0.1:8430:8430 -v people-data:/data circle
 ```
 
 ### First run
@@ -118,7 +118,7 @@ All settings (`PORT`, `HOST`, `PG_DATA`) are environment variables; see `.env.ex
 ### Your app's name and icon
 
 The name in the title bar, browser tab and home-screen icon comes from
-**Settings → App name** (default "People Graph"). To change the icon, replace
+**Settings → App name** (default "Circle"). To change the icon, replace
 these files in `public/` with your own PNGs of the same size:
 `icon-192.png` (192×192), `icon-512.png` (512×512) and
 `apple-touch-icon.png` (180×180, used by iPhone). On a phone, open the app and
@@ -240,7 +240,7 @@ You can't be locked out for good. There are three ways back in:
 ## Sharing it
 
 - **As a zip**: run `npm run package`. It runs the privacy check, then builds
-  `people-graph-<version>.zip` in your temp folder (`/tmp` on Mac/Linux) with
+  `circle-<version>.zip` in your temp folder (`/tmp` on Mac/Linux) with
   an empty `data/` folder. Your own data is never included.
 - **On GitHub**: `data/`, `.vcf`, `.xlsx`, `.csv`, `.zip` and `.env` files are
   git-ignored. `npm run privacy-check` fails if any personal data, real-looking

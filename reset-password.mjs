@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Local password reset. Run it ON THE COMPUTER where People Graph lives:
+ * Local password reset. Run it ON THE COMPUTER where Circle lives:
  *
  *   node reset-password.mjs            (Windows: double-click reset-password.bat)
  *
@@ -26,7 +26,7 @@ const s = loadSettings();
 const rl = createInterface({ input: process.stdin, output: process.stdout });
 const ask = (q) => new Promise((r) => rl.question(q, r));
 
-console.log(`\n  ${s.appName || 'People Graph'} — reset password`);
+console.log(`\n  ${s.appName || 'Circle'} — reset password`);
 console.log(`  settings: ${SETTINGS_PATH}\n`);
 
 let pw = '';

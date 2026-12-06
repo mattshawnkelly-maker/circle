@@ -1,5 +1,5 @@
 /*
- * People Graph — front end. No framework, no build step.
+ * Circle — front end. No framework, no build step.
  */
 
 const $ = (sel) => document.querySelector(sel);
@@ -900,7 +900,7 @@ function gate(html) {
 }
 function closeGate() { $('#gate')?.remove(); document.body.classList.remove('is-gate'); }
 
-const appName = () => SETTINGS?.appName || 'People Graph';
+const appName = () => SETTINGS?.appName || 'Circle';
 
 function showLogin() {
   const g = gate(`
@@ -1310,7 +1310,7 @@ async function showSettings() {
       <h1 class="person-name" style="margin-bottom:16px">Settings</h1>
       <div class="card">
         <h3 class="card-title">Household</h3>
-        <div class="field"><label>App name <span class="field-hint">title bar, browser tab and home-screen icon</span></label><input class="input" id="stApp" value="${esc(s.appName || 'People Graph')}"></div>
+        <div class="field"><label>App name <span class="field-hint">title bar, browser tab and home-screen icon</span></label><input class="input" id="stApp" value="${esc(s.appName || 'Circle')}"></div>
         <div class="field"><label>Household name</label><input class="input" id="stHouse" value="${esc(s.householdName || '')}"></div>
         <div class="field"><label>Me</label><div class="rv-cwhy">${esc(s.owner?.name || '—')}</div></div>
         <div class="field"><label>Focus people</label>

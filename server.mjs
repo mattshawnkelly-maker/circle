@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * People Graph — standalone server. Zero dependencies, Node 20+.
+ * Circle — standalone server. Zero dependencies, Node 20+.
  *
  *   node server.mjs                       # http://127.0.0.1:8430
  *   node server.mjs --port 9000 --host 127.0.0.1
@@ -509,7 +509,7 @@ function handleWrite(method, url, body, ctx) {
     if ('focusPeople' in body) {
       patch.focusPeople = (body.focusPeople || []).map((s) => graph.resolve(s)?.slug || bad(`no record for "${s}"`));
     }
-    if ('appName' in body) patch.appName = String(body.appName || '').trim().slice(0, 40) || 'People Graph';
+    if ('appName' in body) patch.appName = String(body.appName || '').trim().slice(0, 40) || 'Circle';
     if ('sessionMode' in body) {
       if (!['persist', 'restart'].includes(body.sessionMode)) bad('sessionMode must be persist|restart');
       patch.sessionMode = body.sessionMode;
@@ -836,12 +836,12 @@ function scopeRows(graph, qs) {
   }
   if (scope === 'all') {
     const rows = filterPeople(graph.people, new URLSearchParams(qs.get('deceased') === '1' ? 'deceased=1' : ''));
-    return { rows, label: 'all', title: 'People Graph — everyone' };
+    return { rows, label: 'all', title: 'Circle — everyone' };
   }
   if (scope === 'list') {
     const rows = filterPeople(graph.people, qs);
     const bits = [qs.get('q'), ...['facet', 'tier'].map((k) => qs.get(k)).filter((v) => v && v !== 'all')].filter(Boolean);
-    return { rows, label: bits.join('-') || 'list', title: `People Graph — ${bits.join(' · ') || 'list'}` };
+    return { rows, label: bits.join('-') || 'list', title: `Circle — ${bits.join(' · ') || 'list'}` };
   }
   return { error: `unknown scope "${scope}"`, status: 400 };
 }
@@ -891,7 +891,7 @@ function handleTemplate(url, res) {
   const body = fmt === 'csv' ? toCsv(empty, [example]) : toXlsx(empty, [example]);
   res.writeHead(200, {
     'Content-Type': FORMATS[fmt].type,
-    'Content-Disposition': `attachment; filename="people-graph-template.${fmt}"`,
+    'Content-Disposition': `attachment; filename="circle-template.${fmt}"`,
   });
   res.end(body);
 }
@@ -904,7 +904,7 @@ const OPEN_PATHS = new Set(['/', '/index.html', '/style.css', '/app.js', '/api/s
 const htmlEsc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 /** Home-screen manifest, built from settings.appName so renaming needs no file edits. */
 function manifest(s) {
-  const name = s.appName || 'People Graph';
+  const name = s.appName || 'Circle';
   const short = name.length > 12 ? name.split(/\s+/)[0].slice(0, 12) : name;
   return JSON.stringify({
     name, short_name: short, start_url: '/', display: 'standalone', background_color: '#0b0b0b', theme_color: '#141413',
@@ -1063,13 +1063,13 @@ const server = createServer((req, res) => {
     return;
   }
   res.writeHead(200, { 'Content-Type': MIME[extname(file)] || 'application/octet-stream' });
-  if (rel === 'index.html') return res.end(readFileSync(file, 'utf8').replaceAll('{{APP_NAME}}', htmlEsc(settings.appName || 'People Graph')));
+  if (rel === 'index.html') return res.end(readFileSync(file, 'utf8').replaceAll('{{APP_NAME}}', htmlEsc(settings.appName || 'Circle')));
   res.end(readFileSync(file));
 });
 
 server.listen(PORT, HOST, () => {
   const people = existsSync(join(DATA, 'people')) ? readdirSync(join(DATA, 'people')).length : 0;
-  console.log(`\n  ${boot.appName || 'People Graph'}`);
+  console.log(`\n  ${boot.appName || 'Circle'}`);
   console.log(`  open        http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}`);
   console.log(`  data        ${DATA}  (${people} people)`);
   console.log(`  password    ${boot.auth?.hash ? `on · ${boot.sessionMode === 'restart' ? 'sign out on restart' : 'stay signed in 30 days'}` : 'off'}${HOST === '127.0.0.1' ? ' · this computer only' : ''}\n`);

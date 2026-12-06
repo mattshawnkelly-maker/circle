@@ -1,5 +1,5 @@
 {
-  "name": "people-graph",
+  "name": "circle",
   "version": "0.2.0",
   "description": "A private, self-hosted family & friends address book: households, birthdays, teams, contacts import, export and print.",
   "type": "module",

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * Build a clean zip to hand to someone (the "zip delivery" option):
- *   npm run package            → /tmp/people-graph-<version>.zip  (or %TEMP% on Windows)
- *   npm run package -- <dir>   → <dir>/people-graph-<version>.zip
+ *   npm run package            → /tmp/circle-<version>.zip  (or %TEMP% on Windows)
+ *   npm run package -- <dir>   → <dir>/circle-<version>.zip
  *
  * Includes only files git would publish (tracked + untracked-not-ignored), so
  * data/, exports and .env never go in. An empty data/ folder is included.
@@ -19,7 +19,7 @@ import { deflateRawSync, crc32 } from 'node:zlib';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
 const outDir = process.argv[2] || tmpdir();
-const outFile = join(outDir, `people-graph-${pkg.version}.zip`);
+const outFile = join(outDir, `circle-${pkg.version}.zip`);
 
 execFileSync(process.execPath, [join(ROOT, 'scripts', 'privacy-check.mjs')], { stdio: 'inherit' });
 
@@ -37,7 +37,7 @@ const now = new Date();
 const dosTime = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1);
 const dosDate = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
 for (const f of [...new Set(files)].sort()) {
-  const name = Buffer.from(`people-graph/${f}`);
+  const name = Buffer.from(`circle/${f}`);
   const data = existsSync(join(ROOT, f)) ? readFileSync(join(ROOT, f)) : Buffer.alloc(0);
   const comp = deflateRawSync(data);
   const crc = crcOf(data) >>> 0;

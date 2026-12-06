@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * `npm run demo` — start People Graph on a throwaway data folder with the
+ * `npm run demo` — start Circle on a throwaway data folder with the
  * invented demo family already loaded. Your real data/ folder is not touched.
  */
 import { spawn } from 'node:child_process';
@@ -8,7 +8,7 @@ import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const dataDir = process.env.PG_DATA || mkdtempSync(join(tmpdir(), 'people-graph-demo-'));
+const dataDir = process.env.PG_DATA || mkdtempSync(join(tmpdir(), 'circle-demo-'));
 const port = process.env.PORT || '8430';
 const child = spawn(process.execPath, [join(import.meta.dirname, '..', 'server.mjs')], {
   env: { ...process.env, PG_DATA: dataDir, PORT: port }, stdio: 'inherit',
