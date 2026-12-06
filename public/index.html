@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<title>{{APP_NAME}}</title>
+<link rel="stylesheet" href="/style.css">
+<!-- Icons: replace public/icon-192.png, icon-512.png and apple-touch-icon.png (180×180) with your own. -->
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="{{APP_NAME}}">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-name" id="brandName">{{APP_NAME}}</span>
+    <span class="brand-sub" id="brandCount"></span>
+  </div>
+
+  <div class="search-wrap">
+    <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M8.5 15a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13Zm5-1.5 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <input id="search" type="search" autocomplete="off" spellcheck="false"
+           placeholder="Search people, places, facts…" aria-label="Search people">
+    <kbd class="slash-hint">/</kbd>
+  </div>
+
+  <button id="menuBtn" class="menu-btn" aria-haspopup="true" aria-expanded="false" aria-controls="tabsNav"><span aria-hidden="true">☰</span> <span id="menuLabel">People</span><span class="tab-badge" id="menuBadge" hidden></span></button>
+  <nav class="tabs" id="tabsNav" role="tablist">
+    <button class="tab is-active" data-view="people" role="tab">People</button>
+    <button class="tab" data-view="birthdays" role="tab">Birthdays</button>
+    <button class="tab" data-view="gaps" role="tab">Gaps</button>
+    <button class="tab" data-view="complete" role="tab">Complete</button>
+    <button class="tab" data-view="import" role="tab">Import <span class="tab-badge" id="importBadge" hidden></span></button>
+    <button class="tab" data-view="settings" role="tab">Settings</button>
+  </nav>
+
+  <button id="addPersonBtn" class="btn btn-primary" title="Quick add a person">+ Person</button>
+
+  <button id="themeToggle" class="icon-btn" title="Toggle theme" aria-label="Toggle theme">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3a7 7 0 1 0 7 7 5.5 5.5 0 0 1-7-7Z" fill="currentColor"/></svg>
+  </button>
+</header>
+
+<main class="layout">
+
+  <!-- ── Left: list ─────────────────────────────────────────────────── -->
+  <section class="pane pane-list" aria-label="Results">
+    <div class="filters" id="filters">
+      <div class="chipset" role="group" aria-label="Filter by group">
+        <button class="chip is-active" data-facet="all">Everyone</button>
+        <button class="chip" data-facet="personal">Personal</button>
+        <button class="chip" data-facet="professional">Work</button>
+      </div>
+      <select id="tagFilter" aria-label="Filter by tag" style="margin-top:8px;width:100%" hidden><option value="all">All tags</option></select>
+      <label class="toggle">
+        <input type="checkbox" id="showDeceased">
+        <span>Include ancestors</span>
+      </label>
+    </div>
+    <div class="list-tools" id="listTools"></div>
+    <div class="list" id="list" role="list"></div>
+  </section>
+
+  <!-- ── Right: detail ──────────────────────────────────────────────── -->
+  <section class="pane pane-detail" id="detail" aria-live="polite">
+    <div class="empty" id="emptyState">
+      <div class="empty-art" aria-hidden="true"></div>
+      <h2>Pick someone</h2>
+      <p>Search by name, town, team, phone, or anything written in a fact. Press <kbd>/</kbd> to jump to search.</p>
+      <div class="stat-row" id="statRow"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footbar">
+  <span class="dot-ok" aria-hidden="true"></span>
+  <span id="footStatus">files are the source of truth</span>
+</footer>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

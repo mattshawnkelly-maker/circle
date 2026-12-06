@@ -1,0 +1,21 @@
+{
+  "name": "people-graph",
+  "version": "0.2.0",
+  "description": "A private, self-hosted family & friends address book: households, birthdays, teams, contacts import, export and print.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "reset-password": "node reset-password.mjs",
+    "check": "node scripts/check-syntax.mjs",
+    "privacy-check": "node scripts/privacy-check.mjs",
+    "package": "node scripts/package.mjs",
+    "demo": "node scripts/demo.mjs",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {}
+}

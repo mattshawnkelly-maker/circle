@@ -1,0 +1,19 @@
+# Your people live here — never commit them.
+data/*
+!data/.gitkeep
+
+# Exports and contact files (may contain real people)
+*.vcf
+*.xlsx
+*.csv
+*.zip
+
+# Secrets / local config
+.env
+.env.*
+!.env.example
+
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
