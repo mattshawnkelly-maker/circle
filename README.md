@@ -1,5 +1,7 @@
 # Circle
 
+*Built by [Matt Kelly](https://mattshawnkelly.com/workshop/) with an AI agent, one of the tools I make for my own family. More at [mattshawnkelly.com/workshop](https://mattshawnkelly.com/workshop/).*
+
 A private address book for families. It tracks who's related to whom, whose
 birthday is coming up, which kids are on which team, and what you know about
 each person. It runs on your own computer, and your data stays in plain files
